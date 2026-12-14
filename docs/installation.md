@@ -61,10 +61,10 @@ cd slate
 
 To build the package without installing it, run `./bin/package`. Both commands
 create the source tarball from the working tree. The result is
-`pkgbuild/slate-0.2.0-1-x86_64.pkg.tar.zst`; install it with:
+`pkgbuild/slate-veikk-0.2.0-1-x86_64.pkg.tar.zst`; install it with:
 
 ```sh
-sudo pacman -U pkgbuild/slate-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U pkgbuild/slate-veikk-0.2.0-1-x86_64.pkg.tar.zst
 ```
 
 The package installs under `/usr` and includes the systemd user unit, udev

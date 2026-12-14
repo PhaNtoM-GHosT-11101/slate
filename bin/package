@@ -11,16 +11,20 @@ set -eu
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 "$ROOT/bin/build"
 
+PKGNAME="$(sed -n 's/^pkgname=//p' "$ROOT/pkgbuild/PKGBUILD")"
 VERSION="$(sed -n 's/^pkgver=//p' "$ROOT/pkgbuild/PKGBUILD")"
-SOURCE="$ROOT/pkgbuild/slate-$VERSION.tar.gz"
+SOURCE="$ROOT/pkgbuild/$PKGNAME-$VERSION.tar.gz"
 
 rm -f "$SOURCE"
 tar -C "$ROOT" \
     --exclude='./build' \
     --exclude='./.git' \
-    --exclude='./pkgbuild' \
+    --exclude='./pkgbuild/pkg' \
+    --exclude='./pkgbuild/src' \
+    --exclude='./pkgbuild/*.tar.gz' \
+    --exclude='./pkgbuild/*.pkg.tar.*' \
     --transform "s|^\.|slate-$VERSION|" \
     -czf "$SOURCE" .
 
 cd "$ROOT/pkgbuild"
-exec makepkg -f "$@"
+SRCDEST="$ROOT/pkgbuild" exec makepkg -f --skipchecksums "$@"
