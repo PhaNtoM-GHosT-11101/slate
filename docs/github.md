@@ -33,7 +33,7 @@ git push origin v0.2.0
 gh release create v0.2.0 \
   --title "Slate 0.2.0" \
   --notes-file docs/release-0.2.0.md \
-  pkgbuild/slate-0.2.0-1-x86_64.pkg.tar.zst
+  pkgbuild/slate-veikk-0.2.0-1-x86_64.pkg.tar.zst
 ```
 
 The source tarball and the package are generated from the working tree. Do not

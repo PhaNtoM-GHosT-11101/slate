@@ -18,8 +18,9 @@ makepkg --printsrcinfo > .SRCINFO
 2. Update `sha256sums` from the new tag's tarball:
 
    ```sh
-   curl -sSL -o /tmp/slate.tar.gz \
-     https://github.com/PhaNtoM-GHosT-11101/slate/archive/v$pkgver.tar.gz
+   pkgver=$(sed -n 's/^pkgver=//p' PKGBUILD)
+   curl -fsSL -o /tmp/slate.tar.gz \
+     "https://github.com/PhaNtoM-GHosT-11101/slate/archive/v$pkgver.tar.gz"
    sha256sum /tmp/slate.tar.gz
    ```
 
@@ -30,6 +31,7 @@ makepkg --printsrcinfo > .SRCINFO
    git clone ssh://aur@aur.archlinux.org/slate-veikk.git
    cp PKGBUILD .SRCINFO slate-veikk.install slate-veikk/
    cd slate-veikk
+   pkgver=$(sed -n 's/^pkgver=//p' PKGBUILD)
    makepkg --printsrcinfo > .SRCINFO
    git add -A && git commit -m "upgpkg: slate-veikk $pkgver-1" && git push
    ```

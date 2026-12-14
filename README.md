@@ -69,11 +69,11 @@ cd slate
 ```
 
 The generated package is
-`pkgbuild/slate-0.2.0-1-x86_64.pkg.tar.zst`. To install a package you built
+`pkgbuild/slate-veikk-0.2.0-1-x86_64.pkg.tar.zst`. To install a package you built
 separately:
 
 ```sh
-sudo pacman -U pkgbuild/slate-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U pkgbuild/slate-veikk-0.2.0-1-x86_64.pkg.tar.zst
 ```
 
 ### After installing
