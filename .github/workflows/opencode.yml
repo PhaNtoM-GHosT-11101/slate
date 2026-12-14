@@ -54,7 +54,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.issue.number || github.event.pull_request.number }}
-        run: gh pr checkout "$PR"
+        run: |
+          if [ "$(gh pr view "$PR" --json isCrossRepository -q .isCrossRepository)" != "false" ]; then
+            echo "::error::Refusing to run OpenCode on a fork PR with repository secrets and write permissions"
+            exit 1
+          fi
+          gh pr checkout "$PR"
 
       - name: Install OpenCode
         run: |
