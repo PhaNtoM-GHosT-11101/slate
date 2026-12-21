@@ -33,6 +33,7 @@ private slots:
 
     // settings
     void settingsRoundTrip();
+    void settingsOmitsZeroRegionSize();
     void settingsParsesEscapedOutput();
     void settingsUpsertPreservesSurroundings();
     void settingsUpsertReplacesExistingBlock();
@@ -227,6 +228,32 @@ void SlateTests::settingsRoundTrip()
     TabletSettings parsed;
     QVERIFY(SlateSettings::parse(lua, &parsed));
     QCOMPARE(parsed, settings);
+}
+
+void SlateTests::settingsOmitsZeroRegionSize()
+{
+    TabletSettings unset;
+    const QString unsetLua = SlateSettings::block(unset);
+    QVERIFY(!unsetLua.contains(QStringLiteral("region_size")));
+
+    TabletSettings parsedUnset;
+    QVERIFY(SlateSettings::parse(unsetLua, &parsedUnset));
+    QCOMPARE(parsedUnset, unset);
+
+    TabletSettings partial;
+    partial.regionW = 800;
+    partial.regionH = 0;
+    QVERIFY(!SlateSettings::block(partial).contains(QStringLiteral("region_size")));
+
+    TabletSettings enabled;
+    enabled.regionW = 800;
+    enabled.regionH = 600;
+    const QString enabledLua = SlateSettings::block(enabled);
+    QVERIFY(enabledLua.contains(QStringLiteral("region_size = { 800, 600 },")));
+
+    TabletSettings parsedEnabled;
+    QVERIFY(SlateSettings::parse(enabledLua, &parsedEnabled));
+    QCOMPARE(parsedEnabled, enabled);
 }
 
 void SlateTests::settingsParsesEscapedOutput()

@@ -253,7 +253,6 @@ hl.config({
       left_handed = false,
       active_area_size = { 0, 0 },
       active_area_position = { 0, 0 },
-      region_size = { 0, 0 },
       region_position = { 0, 0 },
       absolute_region_position = false,
     },
@@ -265,6 +264,9 @@ hl.config({
 })
 -- <<< slate: tablet settings <<<
 ```
+
+`region_size` is only emitted when a screen region is enabled, because Hyprland
+rejects an explicit `{ 0, 0 }` as out of range (`[1, 100000]`).
 
 When applying, Slate snapshots `hyprctl configerrors` first, reloads Hyprland,
 and compares the result. If the reload fails or introduces a new config error,

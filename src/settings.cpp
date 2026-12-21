@@ -102,7 +102,10 @@ QString block(const TabletSettings &settings)
     lines << QStringLiteral("      left_handed = %1,").arg(settings.leftHanded ? QStringLiteral("true") : QStringLiteral("false"));
     lines << QStringLiteral("      active_area_size = { %1, %2 },").arg(number(settings.activeW), number(settings.activeH));
     lines << QStringLiteral("      active_area_position = { %1, %2 },").arg(number(settings.activeX), number(settings.activeY));
-    lines << QStringLiteral("      region_size = { %1, %2 },").arg(number(settings.regionW), number(settings.regionH));
+    // Hyprland rejects explicit { 0, 0 } as out of range [1, 100000]; omitting
+    // region_size leaves it unset, which maps the tablet to the full output.
+    if (settings.regionW > 0 && settings.regionH > 0)
+        lines << QStringLiteral("      region_size = { %1, %2 },").arg(number(settings.regionW), number(settings.regionH));
     lines << QStringLiteral("      region_position = { %1, %2 },").arg(number(settings.regionX), number(settings.regionY));
     lines << QStringLiteral("      absolute_region_position = %1,").arg(settings.absoluteRegionPosition ? QStringLiteral("true") : QStringLiteral("false"));
     lines << QStringLiteral("    },");
